@@ -1,0 +1,72 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ contact.full_name }}</title>
+    <link rel="stylesheet" href="{% static 'contact/style.css' %}">
+</head>
+<body>
+
+<header class="topbar">
+    <h1>📒 ContactBook</h1>
+    <a href="{% url 'home' %}" class="btn secondary">Back</a>
+</header>
+
+<main class="detail-container">
+
+    <div class="detail-card">
+
+        <div class="avatar large">
+            {{ contact.name|first|upper }}
+        </div>
+
+        <h2>{{ contact.full_name }}</h2>
+        <span class="tag">{{ contact.flag_tag }}</span>
+
+        <div class="details">
+
+            <p><strong>Date of Birth:</strong> {{ contact.date_of_birth|date:"d M Y" }}</p>
+            <p><strong>Email:</strong> {{ contact.email }}</p>
+            <p><strong>Phone:</strong> {{ contact.phone }}</p>
+            <p><strong>Company:</strong> {{ contact.company|default:"Not provided" }}</p>
+            <p><strong>Company Mail:</strong> {{ contact.company_mail|default:"Not provided" }}</p>
+
+        </div>
+
+        <div class="birthday-box">
+            {% if birthday.remaining_days == 0 %}
+                <div class="birthday-image">🎉🎂🎊</div>
+            {% elif birthday.remaining_days <= 30 %}
+                <div class="birthday-image">🎂</div>
+            {% elif birthday.remaining_days <= 50 %}
+                <div class="birthday-image">🎁</div>
+            {% elif birthday.remaining_days <= 100 %}
+                <div class="birthday-image">🎈</div>
+            {% endif %}
+
+            <h3>{{ birthday.message }}</h3>
+
+            <p>
+                {% if birthday.remaining_days == 0 %}
+                    Today is the birthday!
+                {% else %}
+                    {{ birthday.remaining_days }} days remaining
+                {% endif %}
+            </p>
+        </div>
+
+        <div class="actions">
+            <a href="{% url 'edit_contact' contact.id %}" class="btn">EDIT</a>
+            <a href="{% url 'delete_contact' contact.id %}" class="btn danger">DELETE</a>
+        </div>
+
+    </div>
+
+</main>
+
+<script src="{% static 'contact/script.js' %}"></script>
+</body>
+</html>

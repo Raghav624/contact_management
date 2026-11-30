@@ -1,0 +1,408 @@
+
+.form-container {
+    max-width: 600px;
+    margin: 40px auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+}
+
+.form-container h1 {
+    text-align: center;
+    color: #243b64;
+    margin-bottom: 10px;
+}
+
+.form-container .subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.form-container label {
+    display: block;
+    font-weight: bold;
+    margin: 15px 0 7px;
+}
+
+.form-container input,
+.form-container select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+.form-container .btn {
+    margin-top: 20px;
+}
+
+@media (max-width: 650px) {
+    .form-container {
+        margin: 20px;
+        padding: 20px;
+    }
+}
+
+/* ==============================
+   CONTACT LIST PAGE
+============================== */
+
+.container {
+    width: 86%;
+    max-width: 1200px;
+    margin: 40px auto;
+}
+
+.container h2 {
+    color: #243b64;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.container .subtitle {
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+/* Top navigation */
+
+.topbar {
+    background: linear-gradient(135deg, #2563eb, #1e40af);
+    color: white;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar h1 {
+    font-size: 28px;
+}
+
+/* Search and filter section */
+
+.filter-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: white;
+    padding: 20px;
+    border-radius: 14px;
+    margin-bottom: 30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+}
+
+.filter-form input {
+    flex: 2;
+    min-width: 200px;
+}
+
+.filter-form select {
+    flex: 1;
+    min-width: 150px;
+}
+
+/* Buttons */
+
+.btn {
+    display: inline-block;
+    background: #2563eb;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background: #1d4ed8;
+    transform: translateY(-2px);
+}
+
+.secondary {
+    background: #64748b;
+}
+
+.secondary:hover {
+    background: #475569;
+}
+
+/* Contact cards */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.contact-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px;
+    background: white;
+    border-radius: 13px;
+    text-decoration: none;
+    color: #1e293b;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+    border: 1px solid #e2e8f0;
+    transition: 0.3s;
+}
+
+.contact-card:hover {
+    transform: translateY(-5px);
+    border-color: #93c5fd;
+    box-shadow: 0 8px 22px rgba(37,99,235,0.12);
+}
+
+/* Contact avatar */
+
+.avatar {
+    width: 58px;
+    height: 58px;
+    min-width: 58px;
+    border-radius: 50%;
+    background: #dbeafe;
+    color: #1d4ed8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+/* Contact information */
+
+.contact-card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+    color: #1e293b;
+}
+
+.contact-card p {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 10px;
+}
+
+/* Category tag */
+
+.tag {
+    display: inline-block;
+    padding: 5px 11px;
+    background: #e0e7ff;
+    color: #3730a3;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* Success message */
+
+.success {
+    padding: 12px;
+    background: #dcfce7;
+    color: #166534;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+/* Empty contact list */
+
+.empty {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    color: #64748b;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+/* Mobile responsive design */
+
+@media (max-width: 900px) {
+    .contact-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .topbar {
+        padding: 18px;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .topbar h1 {
+        font-size: 22px;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .filter-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-form input,
+    .filter-form select {
+        width: 100%;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==============================
+   CONTACT DETAILS PAGE
+============================== */
+
+.detail-container {
+    width: 90%;
+    max-width: 750px;
+    margin: 40px auto;
+}
+
+.detail-card {
+    background: white;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.07);
+}
+
+.detail-card > h2 {
+    text-align: center;
+    margin: 15px 0 10px;
+    color: #243b64;
+    font-size: 27px;
+}
+
+.detail-card > .tag {
+    display: table;
+    margin: 0 auto;
+}
+
+.detail-avatar {
+    width: 95px;
+    height: 95px;
+    margin: auto;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #dbeafe;
+    color: #1d4ed8;
+    font-size: 38px;
+    font-weight: bold;
+}
+
+.section-heading {
+    color: #243b64;
+    margin: 30px 0 15px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+.detail-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 5px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.detail-row span {
+    color: #64748b;
+}
+
+.detail-row strong {
+    text-align: right;
+    overflow-wrap: anywhere;
+    color: #1e293b;
+}
+
+/* Birthday reminder */
+
+.birthday-reminder {
+    margin-top: 30px;
+    padding: 25px;
+    text-align: center;
+    border-radius: 14px;
+    background: #fff7ed;
+    color: #9a3412;
+}
+
+.birthday-reminder h2 {
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.birthday-illustration {
+    font-size: 55px;
+    margin: 15px 0;
+}
+
+.birthday-reminder h3 {
+    margin-bottom: 10px;
+}
+
+.birthday-reminder p {
+    font-size: 17px;
+}
+
+/* Action buttons */
+
+.detail-actions {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+}
+
+.edit-btn {
+    background: #2563eb;
+}
+
+.edit-btn:hover {
+    background: #1d4ed8;
+}
+
+@media (max-width: 600px) {
+
+    .detail-card {
+        padding: 20px;
+    }
+
+    .detail-row {
+        flex-direction: column;
+        gap: 5px;
+    }
+
+    .detail-row strong {
+        text-align: left;
+    }
+
+    .detail-actions {
+        flex-direction: column;
+    }
+
+    .detail-actions .btn {
+        text-align: center;
+    }
+}

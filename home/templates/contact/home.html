@@ -1,0 +1,98 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Contact List</title>
+
+    <link rel="stylesheet" href="{% static 'contact/style.css' %}">
+</head>
+
+<body>
+
+<header class="topbar">
+    <h1>📒 ContactBook</h1>
+
+    <a href="{% url 'home' %}" class="btn">
+        + Add New Contact
+    </a>
+</header>
+
+<main class="container">
+
+    <h2>My Contact List</h2>
+    <p class="subtitle">All your saved contacts in one place.</p>
+
+    {% if messages %}
+        {% for message in messages %}
+            <p class="success">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+
+    <form method="GET" class="filter-form">
+
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by name, phone, email or company..."
+            value="{{ search }}"
+        >
+
+        <select name="category">
+            <option value="">All Categories</option>
+
+            {% for value, label in categories %}
+                <option value="{{ value }}"
+                    {% if category == value %}selected{% endif %}>
+                    {{ label }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <button type="submit" class="btn">Search</button>
+
+        <a href="{% url 'contact_list' %}" class="btn secondary">
+            Reset
+        </a>
+
+    </form>
+
+    <div class="contact-grid">
+
+        {% for contact in contacts %}
+
+            <a href="{% url 'contact_detail' contact.id %}"
+               class="contact-card">
+
+                <div class="avatar">
+                    {{ contact.name|first|upper }}
+                </div>
+
+                <div>
+                    <h3>{{ contact.full_name }}</h3>
+
+                    <p>📞 {{ contact.phone }}</p>
+
+                    <span class="tag">
+                        {{ contact.flag_tag }}
+                    </span>
+                </div>
+
+            </a>
+
+        {% empty %}
+
+            <p class="empty">No contacts found.</p>
+
+        {% endfor %}
+
+    </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Contact</title>
+    <link rel="stylesheet" href="{% static 'contact/style.css' %}">
+</head>
+<body>
+
+<header class="topbar">
+    <h1>📒 ContactBook</h1>
+    <a href="{% url 'contact_detail' contact.id %}" class="btn secondary">Back</a>
+</header>
+
+<main class="form-container">
+
+    <h2>Delete Contact</h2>
+
+    <p>Are you sure you want to permanently delete
+        <strong>{{ contact.full_name }}</strong>?
+    </p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <button type="submit" class="btn danger">Yes, Delete</button>
+        <a href="{% url 'contact_detail' contact.id %}" class="btn secondary">
+            Cancel
+        </a>
+    </form>
+
+</main>
+
+<script src="{% static 'contact/script.js' %}"></script>
+</body>
+</html>

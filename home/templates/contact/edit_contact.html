@@ -1,0 +1,45 @@
+
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Contact</title>
+    <link rel="stylesheet" href="{% static 'contact/style.css' %}">
+</head>
+<body>
+
+<header class="topbar">
+    <h1>📒 ContactBook</h1>
+    <a href="{% url 'contact_detail' contact.id %}" class="btn secondary">Back</a>
+</header>
+
+<main class="form-container">
+
+    <h2>Edit Contact</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="form-group">
+                <label>{{ field.label }}</label>
+                {{ field }}
+
+                {% for error in field.errors %}
+                    <p class="error">{{ error }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn">Update Contact</button>
+        <a href="{% url 'contact_detail' contact.id %}" class="btn secondary">Cancel</a>
+    </form>
+
+</main>
+
+<script src="{% static 'contact/script.js' %}"></script>
+</body>
+</html>
